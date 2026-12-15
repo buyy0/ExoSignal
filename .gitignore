@@ -1,0 +1,40 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets, Credentials & Personal Documents (NEVER COMMIT)
+.env
+.env.*
+*.key
+*.pem
+*secret*
+.streamlit/secrets.toml
+/*.pdf
+/*.docx
+/*CV*
+
+# Raw & Large Processed Data Files (excluded from GitHub; see README for download)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Trained binary model weights
+results/models/*
+!results/models/.gitkeep
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

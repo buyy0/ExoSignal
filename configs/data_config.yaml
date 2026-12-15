@@ -1,0 +1,38 @@
+# ExoSignal Data & Reference Target Configuration
+
+reference_target:
+  name: "Kepler-10"
+  kepid: 11904151
+  kepoi_prefix: "K00072"
+  quarter: 3
+  cadence: "long"
+  cadence_minutes: 29.4244
+  time_standard: "BKJD"  # Barycentric Kepler Julian Date (BJD - 2454833.0)
+  raw_fits_path: "data/raw/kplr011904151-2009350155506_llc.fits"
+  notes: >
+    Kepler-10 hosts multiple transiting planets (Kepler-10b P~0.837d,
+    Kepler-10c P~45.29d). Multi-planet effects must be documented during
+    single-signal TLS validation.
+
+koi_catalog:
+  path: "data/raw/koi_cumulative.csv"
+  source: "NASA Exoplanet Archive (TAP cumulative table)"
+  required_columns:
+    - "kepid"
+    - "kepoi_name"
+    - "koi_disposition"
+    - "koi_period"
+    - "koi_duration"
+    - "koi_depth"
+
+lightcurve_columns:
+  time: "TIME"
+  sap_flux: "SAP_FLUX"
+  sap_flux_err: "SAP_FLUX_ERR"
+  pdcsap_flux: "PDCSAP_FLUX"
+  pdcsap_flux_err: "PDCSAP_FLUX_ERR"
+  quality: "SAP_QUALITY"
+
+metadata_dir: "data/metadata"
+processed_dir: "data/processed"
+results_dir: "results"

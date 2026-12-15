@@ -1,0 +1,43 @@
+# ExoSignal DSP, Quality Control, Filtering & Detrending Configuration
+# Note: Noise filtering and detrending are intentionally separated.
+
+quality_control:
+  # Kepler SAP_QUALITY bitmask (bit value = 2**bit), lightkurve "default" preset = 1130799:
+  #   1 Attitude tweak | 2 Safe mode | 4 Coarse point | 8 Earth point
+  #   32 Desaturation event | 256 Manual exclude | 16384 Detector anomaly
+  #   65536 No data | 1048576 Thruster firing
+  # Cosmic-ray (128) and impulsive-outlier (2048) flags are NOT excluded here:
+  # the Kepler pipeline may flag genuine in-transit points; they are handled by
+  # the transit-protected MAD outlier step instead.
+  quality_bitmask: 1130799
+  gap_threshold_days: 0.5  # Gaps larger than 0.5 days split contiguous segments (never interpolated)
+
+normalization:
+  method: "median"  # F_norm(t) = F(t) / median(F)
+
+outlier_handling:
+  method: "mad"
+  mad_to_sigma_factor: 1.4826
+  # Local reference for outlier judgement only (NOT the detrending output).
+  # Must be >> longest transit: Kepler-10c T14 = 6.83 h ~ 14 samples -> 49 samples ~ 1 day.
+  running_median_window_samples: 49
+  sigma_upper: 5.0   # Upward spikes (cosmic rays / flares) — flagged everywhere
+  sigma_lower: 5.0   # Downward dips — flagged only outside protected transit windows
+  protect_transits: true
+  transit_window_factor: 1.5  # protected half-width = 1.5 * T14 / 2 (ephemeris margin)
+  sensitivity_thresholds: [3.0, 4.0, 5.0, 6.0]
+
+noise_filtering:
+  # Short-timescale local noise suppression (must be << transit duration or transit-masked)
+  # Kepler-10b duration ~ 1.8 hours (~3.7 long-cadence samples)
+  median_window_samples: [3, 5]
+  savgol_window_samples: [5, 7]
+  savgol_polyorder: 2
+
+detrending:
+  # Long-timescale baseline / stellar variability estimation (window >> transit duration)
+  # 1 day ~ 48.9 long-cadence samples
+  savgol_window_samples: [49, 97]
+  savgol_polyorder: 2
+  spline_knot_spacing_days: [0.75, 1.5]
+  correction_mode: "divide"  # Multiplicative model: F_obs = F_trend * T + N

@@ -1,0 +1,46 @@
+# ExoSignal Machine Learning Configuration
+
+random_seed: 42
+ann_framework: "pytorch"
+
+target:
+  column: "koi_disposition"
+  positive_class: "CONFIRMED"
+  negative_class: "FALSE POSITIVE"
+  exclude_from_training:
+    - "CANDIDATE"
+
+splitting:
+  group_column: "kepid"
+  test_size: 0.2
+  val_size: 0.2
+  n_cv_splits: 5
+
+leakage_forbidden_columns:
+  - "koi_disposition"
+  - "koi_pdisposition"
+  - "koi_score"
+  - "koi_fpflag_nt"
+  - "koi_fpflag_ss"
+  - "koi_fpflag_co"
+  - "koi_fpflag_ec"
+
+models:
+  logistic_regression:
+    learning_rate: 0.5   # chosen from lr experiment (10a): 0.05 had not converged after 2000 iterations
+    n_iterations: 3000
+    l2_lambda: 0.01
+    epsilon: 1.0e-12
+  ann:
+    hidden_dims: [16, 8]
+    activation: "relu"
+    output_activation: "sigmoid"
+    learning_rate: 0.001
+    batch_size: 64
+    max_epochs: 400   # raised from 100: basic-feature runs were still improving at the epoch cap
+    early_stopping_patience: 15
+    weight_decay: 1.0e-4
+  random_forest:
+    n_estimators: 200
+    max_depth: 10
+    class_weight: "balanced"
