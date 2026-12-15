@@ -1,0 +1,81 @@
+{
+  "stage": "09_feature_extraction_and_dataset",
+  "catalog_source": "NASA Exoplanet Archive (TAP cumulative table)",
+  "catalog_path": "data/raw/koi_cumulative.csv",
+  "random_seed": 42,
+  "positive_class": "CONFIRMED",
+  "negative_class": "FALSE POSITIVE",
+  "excluded_unlabeled_class": [
+    "CANDIDATE"
+  ],
+  "basic_features_count": 6,
+  "basic_features": [
+    "log10_period_days",
+    "log10_depth_ppm",
+    "log10_duration_hours",
+    "transit_duty_cycle",
+    "epoch_bkjd_mod_p",
+    "log10_model_snr"
+  ],
+  "extended_features_count": 25,
+  "extended_features": [
+    "log10_period_days",
+    "log10_depth_ppm",
+    "log10_duration_hours",
+    "transit_duty_cycle",
+    "epoch_bkjd_mod_p",
+    "log10_model_snr",
+    "log10_num_transits",
+    "log10_max_sngle_ev",
+    "log10_max_mult_ev",
+    "mes_to_ses_consistency",
+    "koi_kepmag",
+    "koi_impact",
+    "log10_ror",
+    "grazing_vshape_index",
+    "log10_prad_rearth",
+    "log10_dor",
+    "log10_srho_transit",
+    "log10_odd_even_sig",
+    "log10_centroid_offset_arcsec",
+    "log10_centroid_offset_snr",
+    "log10_fwm_stat_sig",
+    "koi_steff",
+    "koi_slogg",
+    "log10_srad_rsun",
+    "log10_insol_earth"
+  ],
+  "split_summary": {
+    "n_labeled_total": 7587,
+    "n_candidates_held_out": 1977,
+    "unique_kepids_labeled": 6641,
+    "kepid_overlap_train_val": 0,
+    "kepid_overlap_train_test": 0,
+    "kepid_overlap_val_test": 0,
+    "splits": {
+      "train": {
+        "n_rows": 4551,
+        "n_unique_kepids": 3975,
+        "n_confirmed_pos": 1648,
+        "n_false_positive_neg": 2903,
+        "positive_rate": 0.36211821577675235
+      },
+      "val": {
+        "n_rows": 1517,
+        "n_unique_kepids": 1331,
+        "n_confirmed_pos": 550,
+        "n_false_positive_neg": 967,
+        "positive_rate": 0.36255767963085034
+      },
+      "test": {
+        "n_rows": 1519,
+        "n_unique_kepids": 1335,
+        "n_confirmed_pos": 550,
+        "n_false_positive_neg": 969,
+        "positive_rate": 0.3620803159973667
+      }
+    }
+  },
+  "prepared_npz_bundle": "data\\processed\\koi_ml_splits.npz",
+  "preprocessing_fit_policy": "SimpleImputer(median) and StandardScaler fitted strictly on train split only."
+}

@@ -1,0 +1,89 @@
+{
+  "stage": "11_injection_recovery",
+  "injection_point": "BEFORE noise filtering and BEFORE detrending (multiplicative on real Kepler-10 Q3 transit-cleaned background)",
+  "recovery_criteria": {
+    "sde_min": 7.0,
+    "period_rel_tol": 0.01,
+    "epoch_mid_tol_fraction_of_T14": 0.5,
+    "duration_rel_tol": 0.5
+  },
+  "runtime_seconds": 62.91,
+  "summary_by_dsp": [
+    {
+      "dsp_variant": "undetrended",
+      "n_trials": 15,
+      "n_recovered": 6,
+      "recovery_rate_pct": 40.0,
+      "mean_sde": 14.17289880071232,
+      "mean_snr": 10.81865171320209,
+      "median_abs_period_err_pct": 24.4163110713907,
+      "mean_depth_retention_on_recovered_pct": 92.85774070880454
+    },
+    {
+      "dsp_variant": "naive_median_w5_savgol",
+      "n_trials": 15,
+      "n_recovered": 9,
+      "recovery_rate_pct": 60.0,
+      "mean_sde": 19.431382526464485,
+      "mean_snr": 29.64952607982024,
+      "median_abs_period_err_pct": 0.0145068548360005,
+      "mean_depth_retention_on_recovered_pct": 76.64582512303565
+    },
+    {
+      "dsp_variant": "naive_spline_0p75d_unmasked",
+      "n_trials": 15,
+      "n_recovered": 13,
+      "recovery_rate_pct": 86.66666666666667,
+      "mean_sde": 21.611518108919064,
+      "mean_snr": 19.70673776436417,
+      "median_abs_period_err_pct": 0.0145068548360005,
+      "mean_depth_retention_on_recovered_pct": 89.27442768378202
+    },
+    {
+      "dsp_variant": "blind_savgol_w97_iter",
+      "n_trials": 15,
+      "n_recovered": 12,
+      "recovery_rate_pct": 80.0,
+      "mean_sde": 20.743546462013587,
+      "mean_snr": 21.90574035104948,
+      "median_abs_period_err_pct": 0.0145068548360005,
+      "mean_depth_retention_on_recovered_pct": 92.60570388113776
+    },
+    {
+      "dsp_variant": "blind_spline_1p5d_iter",
+      "n_trials": 15,
+      "n_recovered": 12,
+      "recovery_rate_pct": 80.0,
+      "mean_sde": 20.43321801088069,
+      "mean_snr": 22.4308361610594,
+      "median_abs_period_err_pct": 0.0145068548360005,
+      "mean_depth_retention_on_recovered_pct": 96.62790498341512
+    }
+  ],
+  "false_alarm_summary": [
+    {
+      "dsp_variant": "undetrended",
+      "n_null_trials": 6,
+      "n_false_alarms": 6,
+      "false_alarm_rate_pct": 100.0,
+      "max_null_sde": 13.017691261433383,
+      "mean_null_sde": 10.12074089091109
+    },
+    {
+      "dsp_variant": "blind_savgol_w97_iter",
+      "n_null_trials": 6,
+      "n_false_alarms": 1,
+      "false_alarm_rate_pct": 16.666666666666664,
+      "max_null_sde": 8.48202405161021,
+      "mean_null_sde": 6.222643376429409
+    },
+    {
+      "dsp_variant": "blind_spline_1p5d_iter",
+      "n_null_trials": 6,
+      "n_false_alarms": 0,
+      "false_alarm_rate_pct": 0.0,
+      "max_null_sde": 6.897694554012424,
+      "mean_null_sde": 5.893418838288846
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+feature,model_set,source_formula,description,missing_pct_labeled,train_impute_median,train_scaler_mean,train_scaler_std
+log10_period_days,A_basic + B_extended,koi_period,log10 orbital period [days],0.0,0.9258,0.99328,0.80229
+log10_depth_ppm,A_basic + B_extended,koi_depth,log10 transit depth [ppm],3.41,2.69767,2.98245,1.07247
+log10_duration_hours,A_basic + B_extended,koi_duration,log10 transit duration T14 [hours],0.0,0.58602,0.61438,0.33222
+transit_duty_cycle,A_basic + B_extended,(koi_duration/24)/koi_period,Fraction of orbit spent in transit T14/P,0.0,0.01874,0.04707,0.06996
+epoch_bkjd_mod_p,A_basic + B_extended,koi_time0bk % koi_period / koi_period,"Normalized fractional transit phase [0, 1)",0.0,0.50241,0.49721,0.28716
+log10_model_snr,A_basic + B_extended,koi_model_snr,log10 transit model signal-to-noise ratio,3.43,1.48572,1.70475,0.72329
+log10_num_transits,B_extended_only,koi_num_transits,log10(1 + observed transit count),8.98,2.19033,2.12359,0.76349
+log10_max_sngle_ev,B_extended_only,koi_max_sngle_ev,log10 maximum Single Event Statistic (SES),8.98,0.79359,1.15071,0.80239
+log10_max_mult_ev,B_extended_only,koi_max_mult_ev,log10 maximum Multiple Event Statistic (MES),8.98,1.37996,1.7346,0.91011
+mes_to_ses_consistency,B_extended_only,MES / (SES * sqrt(N_tr)),Cycle-to-cycle transit SNR consistency (~1 for uniform periodic transits),8.98,0.40845,0.55972,1.12173
+koi_kepmag,B_extended_only,koi_kepmag,Kepler-band apparent magnitude (photon noise baseline proxy),0.01,14.483,14.22942,1.41258
+koi_impact,B_extended_only,koi_impact,Sky-projected impact parameter b,3.41,0.587,0.74906,3.1544
+log10_ror,B_extended_only,koi_ror,log10 planet-to-star radius ratio Rp/Rs,3.41,-1.62565,-1.38771,0.67219
+grazing_vshape_index,B_extended_only,koi_impact + koi_ror,Geometric grazing/V-shape criterion b + Rp/Rs (>1 implies grazing eclipse),3.41,0.68012,1.03326,6.25852
+log10_prad_rearth,B_extended_only,koi_prad,log10 implied companion radius [Earth radii],3.41,0.41497,0.707,0.72026
+log10_dor,B_extended_only,koi_dor,log10 scaled semi-major axis a/Rs,3.41,1.12057,1.15771,0.65906
+log10_srho_transit,B_extended_only,koi_srho,log10 fitted stellar density from transit profile [g/cm^3],2.89,-0.10416,-0.2015,0.9432
+log10_odd_even_sig,B_extended_only,koi_bin_oedp_sig,log10(1 + |odd-even depth significance|) eclipsing-binary diagnostic,11.99,0.20354,0.18249,0.09816
+log10_centroid_offset_arcsec,B_extended_only,koi_dikco_msky,log10(1e-4 + PRF difference-image sky centroid offset [arcsec]),6.41,-0.30094,-0.20913,0.67053
+log10_centroid_offset_snr,B_extended_only,koi_dikco_msky / koi_dikco_msky_err,log10(1 + centroid offset significance),6.41,0.46877,0.6338,0.50278
+log10_fwm_stat_sig,B_extended_only,koi_fwm_stat_sig,log10(1 + flux-weighted centroid shift significance),12.69,0.00043,0.04036,0.07542
+koi_steff,B_extended_only,koi_steff,Host star effective temperature [K],3.41,5774.0,5720.87783,808.80967
+koi_slogg,B_extended_only,koi_slogg,Host star surface gravity log10(g [cm/s^2]),3.41,4.438,4.31479,0.42749
+log10_srad_rsun,B_extended_only,koi_srad,log10 host star radius [solar radii],3.41,0.0,0.05641,0.26231
+log10_insol_earth,B_extended_only,koi_insol,log10 insolation flux [Earth flux],2.89,2.23996,2.20825,1.1847

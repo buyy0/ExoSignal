@@ -1,0 +1,96 @@
+{
+  "stage": "02_quality_normalization",
+  "input_file": "kplr011904151-2009350155506_llc.fits",
+  "output_file": "data\\processed\\kepler10_q3_normalized.csv",
+  "qc_log_pdcsap": {
+    "n_input": 4370,
+    "bitmask": 1130799,
+    "flux_column": "pdcsap_flux",
+    "removed_by_quality_mask": 230,
+    "removed_non_finite": 6,
+    "normalization": {
+      "per_segment": true,
+      "medians": {
+        "0": 525970.8125,
+        "1": 526042.0,
+        "2": 525970.1875,
+        "3": 526017.8125
+      }
+    },
+    "n_output": 4134,
+    "n_segments": 4,
+    "fraction_kept": 0.9459954233409611
+  },
+  "qc_log_sap": {
+    "n_input": 4370,
+    "bitmask": 1130799,
+    "flux_column": "sap_flux",
+    "removed_by_quality_mask": 230,
+    "removed_non_finite": 4,
+    "normalization": {
+      "per_segment": true,
+      "medians": {
+        "0": 514736.15625,
+        "1": 515046.03125,
+        "2": 516068.90625,
+        "3": 517088.15625
+      }
+    },
+    "n_output": 4136,
+    "n_segments": 4,
+    "fraction_kept": 0.9464530892448513
+  },
+  "segment_stats_pdcsap_per_segment": [
+    {
+      "segment": 0,
+      "n": 976,
+      "t_start": 260.2446439835476,
+      "t_end": 280.5346668466227,
+      "median": 1.0,
+      "robust_sigma_ppm": 74.76089000701903,
+      "p2p_sigma_ppm": 49.239691070574175
+    },
+    {
+      "segment": 1,
+      "n": 444,
+      "t_start": 281.3519867761206,
+      "t_end": 290.54682717784453,
+      "median": 0.9999999403953552,
+      "robust_sigma_ppm": 137.10581660270688,
+      "p2p_sigma_ppm": 48.86476956496067
+    },
+    {
+      "segment": 2,
+      "n": 1458,
+      "t_start": 291.42544451489084,
+      "t_end": 321.4414547636843,
+      "median": 1.0,
+      "robust_sigma_ppm": 129.10834550857544,
+      "p2p_sigma_ppm": 51.489220104255224
+    },
+    {
+      "segment": 3,
+      "n": 1256,
+      "t_start": 323.54605463890766,
+      "t_end": 349.49603658242995,
+      "median": 1.0,
+      "robust_sigma_ppm": 204.39945459365845,
+      "p2p_sigma_ppm": 50.92683784583496
+    }
+  ],
+  "segment_offsets_global_ppm": {
+    "sap": [
+      -2139.3895149230957,
+      -1538.693904876709,
+      444.2334175109863,
+      2420.186996459961
+    ],
+    "pdcsap": [
+      -28.133392333984375,
+      107.10954666137695,
+      -29.325485229492188,
+      61.15436553955078
+    ]
+  },
+  "remaining_nonzero_quality_flags": 501
+}

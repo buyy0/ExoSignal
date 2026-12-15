@@ -1,0 +1,5 @@
+k_sigma,upper_flagged,lower_flagged_protected,lower_symmetric_total,Kepler-10_b_in_transit_lost_if_symmetric,Kepler-10_b_in_transit_lost_pct,Kepler-10_c_in_transit_lost_if_symmetric,Kepler-10_c_in_transit_lost_pct
+3.0,14,10,161,124,32.97872340425532,28,100.0
+4.0,8,4,59,30,7.9787234042553195,26,92.85714285714286
+5.0,2,1,33,7,1.8617021276595744,26,92.85714285714286
+6.0,2,0,23,1,0.26595744680851063,22,78.57142857142857
